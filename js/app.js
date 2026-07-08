@@ -44,7 +44,7 @@ function mostrarError(mensaje, tipo) {
 function geocodingAPI(ciudad,pais){
 
     const appiID = '0dbb2ffdf35ca6190f5c4b10f6df29b7';
-    const URL = `http://api.openweathermap.org/geo/1.0/direct?q=${ciudad},${pais},&appid=${appiID}`;
+    const URL = `https://api.openweathermap.org/geo/1.0/direct?q=${ciudad},${pais},&appid=${appiID}`;
 
     fetch(URL)
     .then( respuesta => respuesta.json())
