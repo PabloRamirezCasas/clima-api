@@ -44,21 +44,25 @@ function mostrarError(mensaje, tipo) {
 function geocodingAPI(ciudad,pais){
 
     const appiID = '0dbb2ffdf35ca6190f5c4b10f6df29b7';
-    const URL = `https://api.openweathermap.org/geo/1.0/direct?q=${ciudad},${pais},&appid=${appiID}`;
+    const URL = `https://api.openweathermap.org/geo/1.0/direct?q=${ciudad},${pais}&appid=${appiID}`;
 
     fetch(URL)
     .then( respuesta => respuesta.json())
     .then( datos => {
 
+        if(datos.length === 0){
+            mostrarError('Ciudad no encontrada', 'error');
+            limpiarHTML();
+            formulario.reset();
+            return;
+        }
         consultarAPI(datos[0])
 
     }).catch( er => {
 
-        mostrarError('Ciudad no encontrada', 'error');
+        mostrarError('Hubo un error en la conexión', 'error');
         limpiarHTML();
         formulario.reset();
-        return;
-
     })
 
 
